@@ -71,5 +71,6 @@ OC6_phaseII
 Floating_Cylinder_Guide_Ropes
 Floating_Cylinder_RigidDyn
 Floating_Cylinder_RigidDyn_Guide_Ropes
+Floating_Cylinder_RigidDyn_3Rods
 OC7_PhaseII_VolturnUS_Strip
 OC7_PhaseII_VolturnUS_PotFlow
