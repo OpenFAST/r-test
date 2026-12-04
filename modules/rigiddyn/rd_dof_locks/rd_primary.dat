@@ -1,0 +1,73 @@
+------- RIGIDDYN v1.00.* INPUT FILE -------------------------------------------
+rd_dof_locks: body DOF locks. Body 1: pitch only (roll, yaw locked at nonzero angles). Body 2: heave and yaw only, on a vertical bushing
+------- SIMULATION CONTROL ---------------------------------------------------
+False          Echo        - Echo input data to <RootName>.ech (flag)
+"default"      DT          - Integration time step for loose coupling / driver (s)
+------- BODIES ---------------------------------------------------------------
+2              NBody       - Number of rigid bodies (-)
+BodyID  Name     RefX   RefY   RefZ   Mass     CoGX   CoGY   CoGZ   InertiaRef
+ (-)    (-)      (m)    (m)    (m)    (kg)     (m)    (m)    (m)    (switch: 0=CoG, 1=Ref)
+  1     "Pend"    0.0   0.0    0.0    200.0    0.4   0.1   -1.0    0
+  2     "Buoy"    5.0   0.0    0.0    400.0    5.5   0.3   -0.5    0
+------- INERTIA (about CoG or RefPos per InertiaRef; body axes = global at reference) ---
+BodyID  Ixx      Iyy      Izz      Ixy   Ixz   Iyz
+ (-)    (kg-m2)  (kg-m2)  (kg-m2)  (kg-m2) (kg-m2) (kg-m2)
+  1     30.0     40.0     20.0     2.0   -1.0   3.0
+  2     60.0     70.0     80.0     0.0    4.0   0.0
+------- INITIAL CONDITIONS (RefPos motion, global axes; projected onto joint constraints) ---
+BodyID  dX   dY   dZ   Roll  Pitch Yaw   VX    VY    VZ    WX     WY     WZ
+ (-)    (m)  (m)  (m)  (deg) (deg) (deg) (m/s) (m/s) (m/s) (deg/s)(deg/s)(deg/s)
+  1     0.0  0.0  0.0  10.0  20.0  30.0  0.0   0.0   0.0   0.0    0.0    0.0
+  2     0.0  0.0  0.3  0.0   0.0   0.0   0.0   0.0   0.0   0.0    0.0    40.0
+------- BODY DOFS (False locks the DOF at its initial value; Theory 5.2b) ---------
+BodyID  SurgeDOF SwayDOF HeaveDOF RollDOF PitchDOF YawDOF
+ (-)    (flag)   (flag)  (flag)   (flag)  (flag)   (flag)
+  1     False    False   False    False   True     False
+  2     False    False   True     False   False    True
+------- BODY DAMPING (body axes, about CoG) ----------------------------------
+BodyID  C_tx    C_ty    C_tz    C_rx      C_ry      C_rz
+ (-)    (N-s/m) (N-s/m) (N-s/m) (N-m-s/rad)(N-m-s/rad)(N-m-s/rad)
+  1     0.0     0.0     0.0     0.0       0.0       0.0
+  2     0.0     0.0     0.0     0.0       0.0       0.0
+------- LINEAR BUSHINGS (axes follow Body1; Body1=0 -> ground, global axes) ----
+1              NBushing
+ID  Body1 X1  Y1  Z1   Body2 X2  Y2  Z2   Kx    Ky    Kz    Cx      Cy      Cz
+(-) (-)   (m) (m) (m)  (-)   (m) (m) (m)  (N/m) (N/m) (N/m) (N-s/m) (N-s/m) (N-s/m)
+ 1  0     5.0 0.0 0.0   2    5.0 0.0 0.0   0.0   0.0   8.0E4 0.0     0.0     0.0
+------- AXIAL SPRINGS (either body may be 0 = ground; L0<0 -> reference length) ---
+0              NAxial
+ID  Body1 X1  Y1  Z1   Body2 X2  Y2  Z2   K     C       L0   TensOnly
+(-) (-)   (m) (m) (m)  (-)   (m) (m) (m)  (N/m) (N-s/m) (m)  (flag)
+------- JOINTS (either body may be 0 = ground; CYLINDRICAL/PRISMATIC: Ax1 = slide axis) ---
+0              NJoint
+ID  Type        Body1 Body2  PX    PY   PZ    Ax1X Ax1Y Ax1Z  Ax2X Ax2Y Ax2Z
+(-) (-)         (-)   (-)    (m)   (m)  (m)   (-)  (-)  (-)   (-)  (-)  (-)
+------- JOINT SPRING-DAMPERS (REVOLUTE or PRISMATIC) ---
+0              NJntSpr
+JointID  K                  C                      X0
+(-)      (N-m/rad | N/m)    (N-m-s/rad | N-s/m)    (deg | m)
+------- MODULE COUPLING (body RefPos points) ---------------------------------
+0              HDPRPBody   - Body whose RefPos drives the HydroDyn platform reference point (PRP) (-)
+BodyID  HD     MD     ADsk
+(-)     (flag) (flag) (flag)
+ 1      False  False  False
+ 2      False  False  False
+------- COUPLING MARKERS (extra body-fixed coupling points) -------------------
+0              NMarker     - Number of extra coupling markers (-)
+MarkerID BodyID  X       Y      Z      HD     MD     ADsk
+(-)      (-)     (m)     (m)    (m)    (flag) (flag) (flag)
+------- SENSORS ---------------------------------------------------------------
+0              NSensor
+ID  BodyID  X     Y     Z
+(-) (-)     (m)   (m)   (m)
+------- OUTPUT ----------------------------------------------------------------
+True           SumPrint    - Print summary data to <RootName>.RD.sum (flag)
+              OutList     - List of output channels (see Theory 7.3)
+"B1TDxi, B1TDyi, B1TDzi, B1Roll, B1Pitch, B1Yaw, B1RVxi, B1RVyi, B1RVzi, B1RAxi, B1RAyi, B1RAzi"
+"B1CGTDxi, B1CGTDyi, B1CGTDzi, B1CGTAxi, B1CGTAyi, B1CGTAzi"
+"B1LockFxi, B1LockFyi, B1LockFzi, B1LockMxi, B1LockMyi, B1LockMzi"
+"B2TDxi, B2TDyi, B2TDzi, B2Roll, B2Pitch, B2Yaw, B2RVxi, B2RVyi, B2RVzi, B2RAxi, B2RAyi, B2RAzi"
+"B2CGTDxi, B2CGTDyi, B2CGTDzi, B2CGTAxi, B2CGTAyi, B2CGTAzi"
+"B2LockFxi, B2LockFyi, B2LockFzi, B2LockMxi, B2LockMyi, B2LockMzi"
+"KinEnergy, PotEnergy, CnstrPos, CnstrVel"
+END of OutList

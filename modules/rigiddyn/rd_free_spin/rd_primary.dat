@@ -16,6 +16,10 @@ BodyID  Ixx      Iyy      Izz      Ixy   Ixz   Iyz
 BodyID  dX   dY   dZ   Roll  Pitch Yaw   VX    VY    VZ    WX     WY     WZ
  (-)    (m)  (m)  (m)  (deg) (deg) (deg) (m/s) (m/s) (m/s) (deg/s)(deg/s)(deg/s)
 1 0 0 0 0 0 0 0 0 0 661.594674506151 661.594674506151 661.594674506151
+------- BODY DOFS (False locks the DOF at its initial value; Theory 5.2b) ---------
+BodyID  SurgeDOF SwayDOF HeaveDOF RollDOF PitchDOF YawDOF
+ (-)    (flag)   (flag)  (flag)   (flag)  (flag)   (flag)
+  1     True     True    True     True    True     True
 ------- BODY DAMPING (body axes, about CoG) ----------------------------------
 BodyID  C_tx    C_ty    C_tz    C_rx      C_ry      C_rz
  (-)    (N-s/m) (N-s/m) (N-s/m) (N-m-s/rad)(N-m-s/rad)(N-m-s/rad)
