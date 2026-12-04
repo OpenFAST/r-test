@@ -1,0 +1,59 @@
+------- RIGIDDYN v1.00.* INPUT FILE -------------------------------------------
+T5a: Mass on linear bushing to ground (k=1e5, m=1e3, zeta=0.05), x0 = 0.1 m
+------- SIMULATION CONTROL ---------------------------------------------------
+False          Echo        - Echo input data to <RootName>.ech (flag)
+"default"      DT          - Integration time step for loose coupling / driver (s)
+------- BODIES ---------------------------------------------------------------
+1              NBody       - Number of rigid bodies (-)
+BodyID  Name     RefX   RefY   RefZ   Mass     CoGX   CoGY   CoGZ   InertiaRef
+ (-)    (-)      (m)    (m)    (m)    (kg)     (m)    (m)    (m)    (switch)
+1 "Body1" 0 0 0 1000 0 0 0 0
+------- INERTIA (about CoG or RefPos per InertiaRef) ---
+BodyID  Ixx      Iyy      Izz      Ixy   Ixz   Iyz
+ (-)    (kg-m2)  (kg-m2)  (kg-m2)  (kg-m2) (kg-m2) (kg-m2)
+1 100 100 100 0 0 0
+------- INITIAL CONDITIONS (RefPos motion, global axes) ---
+BodyID  dX   dY   dZ   Roll  Pitch Yaw   VX    VY    VZ    WX     WY     WZ
+ (-)    (m)  (m)  (m)  (deg) (deg) (deg) (m/s) (m/s) (m/s) (deg/s)(deg/s)(deg/s)
+1 0.1 0 0 0 0 0 0 0 0 0 0 0
+------- BODY DAMPING (body axes, about CoG) ----------------------------------
+BodyID  C_tx    C_ty    C_tz    C_rx      C_ry      C_rz
+ (-)    (N-s/m) (N-s/m) (N-s/m) (N-m-s/rad)(N-m-s/rad)(N-m-s/rad)
+1 0 0 0 0 0 0
+------- LINEAR BUSHINGS (axes follow Body1) ----
+1              NBushing
+ID  Body1 X1  Y1  Z1   Body2 X2  Y2  Z2   Kx    Ky    Kz    Cx      Cy      Cz
+(-) (-)   (m) (m) (m)  (-)   (m) (m) (m)  (N/m) (N/m) (N/m) (N-s/m) (N-s/m) (N-s/m)
+1 0 0 0 0 1 0 0 0 100000 100000 100000 1000 1000 1000
+------- AXIAL SPRINGS ---
+0              NAxial
+ID  Body1 X1  Y1  Z1   Body2 X2  Y2  Z2   K     C       L0   TensOnly
+(-) (-)   (m) (m) (m)  (-)   (m) (m) (m)  (N/m) (N-s/m) (m)  (flag)
+------- JOINTS ---
+0              NJoint
+ID  Type        Body1 Body2  PX    PY   PZ    Ax1X Ax1Y Ax1Z  Ax2X Ax2Y Ax2Z
+(-) (-)         (-)   (-)    (m)   (m)  (m)   (-)  (-)  (-)   (-)  (-)  (-)
+------- JOINT SPRING-DAMPERS ---
+0              NJntSpr
+JointID  K   C   X0
+(-)      (N-m/rad)  (N-m-s/rad)  (deg)
+------- MODULE COUPLING (body RefPos points) ---------------------------------
+0              HDPRPBody   - Body whose RefPos drives the HydroDyn PRP (-)
+BodyID  HD     MD     ADsk
+(-)     (flag) (flag) (flag)
+1 False False False
+------- COUPLING MARKERS -------------------
+0              NMarker
+MarkerID BodyID  X  Y  Z  HD  MD  ADsk
+(-)      (-)     (m) (m) (m) (flag) (flag) (flag)
+------- SENSORS ---------------------------------------------------------------
+0              NSensor
+ID  BodyID  X     Y     Z
+(-) (-)     (m)   (m)   (m)
+------- OUTPUT ----------------------------------------------------------------
+True           SumPrint    - Print summary data (flag)
+               OutList     - List of output channels
+"B1CGTDxi, B1CGTDyi, B1CGTDzi, B1Q0, B1Q1, B1Q2"
+"B1Q3, B1CGTVxi, B1CGTVyi, B1CGTVzi, B1RVxi, B1RVyi"
+"B1RVzi, KinEnergy, PotEnergy, CnstrPos, CnstrVel"
+END of OutList
