@@ -9,7 +9,7 @@ False         Echo            - Echo input data to <RootName>.ech (flag)
           1   InterpOrder     - Interpolation order for input/output time history (-) {1=linear, 2=quadratic}
           0   NumCrctn        - Number of correction iterations (-) {0=explicit calculation, i.e., no corrections}
         1.0   RhoInf          - Numerical damping parameter for tight coupling generalized-alpha integrator (-) [0.0 to 1.0]
-       1e-5   ConvTol         - Convergence iteration error tolerance for tight coupling generalized alpha integrator (-)
+       1e-6   ConvTol         - Convergence iteration error tolerance for tight coupling generalized alpha integrator (-)
          25   MaxConvIter     - Maximum number of convergence iterations for tight coupling generalized alpha integrator (-)
        True   AutoRelax       - Adaptive under-relaxation for the tight-coupling iterative solver (flag) [default=true]
         0.3   RelaxFactor     - Constant or initial (if AutoRelax) under-relaxation factor for the tight-coupling iterative solver (-) [>0 and <=1; default=0.7 if AutoRelax=false; default=0.3 if AutoRelax=true]
