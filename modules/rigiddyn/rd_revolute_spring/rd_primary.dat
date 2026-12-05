@@ -42,6 +42,10 @@ ID  Type        Body1 Body2  PX    PY   PZ    Ax1X Ax1Y Ax1Z  Ax2X Ax2Y Ax2Z
 JointID  K   C   X0
 (-)      (N-m/rad)  (N-m-s/rad)  (deg)
 1 20000 0 0
+------- JOINT DRIVES (REVOLUTE or PRISMATIC; prescribed speed) ----------------
+0              NJntDrv     - Number of driven joints (-)
+JointID  Mode     Value
+(-)      (-)      (deg/s | m/s | "speed file")
 ------- MODULE COUPLING (body RefPos points) ---------------------------------
 0              HDPRPBody   - Body whose RefPos drives the HydroDyn PRP (-)
 BodyID  HD     MD     ADsk
