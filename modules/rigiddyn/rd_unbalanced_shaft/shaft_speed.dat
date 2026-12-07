@@ -1,0 +1,6 @@
+! RigidDyn joint drive speed table for rd_unbalanced_shaft (linear interpolation between rows).
+! Run-up ramp: 0 rpm at t = 0 s to 4,000 rpm (24,000 deg/s) at t = 10 s.
+Time    Speed
+(s)     (deg/s)
+0.0     0.0
+10.0    24000
