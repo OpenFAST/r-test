@@ -70,6 +70,6 @@ ID  BodyID  X     Y     Z
 ------- OUTPUT ----------------------------------------------------------------
 False          SumPrint    - Print summary data to <RootName>.sum (flag)
                OutList     - List of output channels
-"J1Ang, J1AngVel"       ! Joint 1 (revolute joint): angle [deg], angular velocity [deg/s].      
-"B2CGTDYi, B2CGTDZi"    ! Body 2 (shaft) center of gravity translational displacement in Y [m] and Z [m] in the inertial (global) frame.
+"RDJ1Ang, RDJ1AngVel"       ! Joint 1 (revolute joint): angle [deg], angular velocity [deg/s].      
+"RDB2CGTDYi, RDB2CGTDZi"    ! Body 2 (shaft) center of gravity translational displacement in Y [m] and Z [m] in the inertial (global) frame.
 END of OutList

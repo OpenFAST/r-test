@@ -61,7 +61,7 @@ ID  BodyID  X     Y     Z
 ------- OUTPUT ----------------------------------------------------------------
 True           SumPrint    - Print summary data (flag)
                OutList     - List of output channels
-"B1CGTDxi, B1CGTDyi, B1CGTDzi, B1Q0, B1Q1, B1Q2"
-"B1Q3, B1CGTVxi, B1CGTVyi, B1CGTVzi, B1RVxi, B1RVyi"
-"B1RVzi, KinEnergy, PotEnergy, CnstrPos, CnstrVel"
+"RDB1CGTDxi, RDB1CGTDyi, RDB1CGTDzi, RDB1Q0, RDB1Q1, RDB1Q2"
+"RDB1Q3, RDB1CGTVxi, RDB1CGTVyi, RDB1CGTVzi, RDB1RVxi, RDB1RVyi"
+"RDB1RVzi, RDKinEnergy, RDPotEnergy, RDCnstrPos, RDCnstrVel"
 END of OutList

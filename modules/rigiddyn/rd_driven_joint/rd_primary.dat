@@ -84,10 +84,10 @@ ID  BodyID  X     Y     Z
 ------- OUTPUT ----------------------------------------------------------------
 True           SumPrint    - Print summary data to <RootName>.RD.sum (flag)
               OutList     - List of output channels (see Theory 7.3)
-"B1CGTDxi, B1CGTDyi, B1CGTDzi, B1CGTVxi, B1CGTVyi, B1CGTVzi, B1RVxi, B1RVyi, B1RVzi, B1Roll, B1Pitch, B1Yaw"
-"B2CGTDxi, B2CGTDyi, B2CGTDzi, B2CGTVxi, B2CGTVyi, B2CGTVzi, B2RVxi, B2RVyi, B2RVzi, B2Roll, B2Pitch, B2Yaw"
-"J1Ang, J1AngVel, J1DrvLd, J1DrvPwr, J1Fx, J1Fy, J1Fz, J1Mx, J1My, J1Mz"
-"J2Disp, J2Vel, J2DrvLd, J2DrvPwr, J2SpLd"
-"J3Ang, J3AngVel"
-"KinEnergy, PotEnergy, CnstrPos, CnstrVel"
+"RDB1CGTDxi, RDB1CGTDyi, RDB1CGTDzi, RDB1CGTVxi, RDB1CGTVyi, RDB1CGTVzi, RDB1RVxi, RDB1RVyi, RDB1RVzi, RDB1Roll, RDB1Pitch, RDB1Yaw"
+"RDB2CGTDxi, RDB2CGTDyi, RDB2CGTDzi, RDB2CGTVxi, RDB2CGTVyi, RDB2CGTVzi, RDB2RVxi, RDB2RVyi, RDB2RVzi, RDB2Roll, RDB2Pitch, RDB2Yaw"
+"RDJ1Ang, RDJ1AngVel, RDJ1DrvLd, RDJ1DrvPwr, RDJ1Fx, RDJ1Fy, RDJ1Fz, RDJ1Mx, RDJ1My, RDJ1Mz"
+"RDJ2Disp, RDJ2Vel, RDJ2DrvLd, RDJ2DrvPwr, RDJ2SpLd"
+"RDJ3Ang, RDJ3AngVel"
+"RDKinEnergy, RDPotEnergy, RDCnstrPos, RDCnstrVel"
 END of OutList

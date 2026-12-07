@@ -1,10 +1,10 @@
 
-Predictions were generated on 04-Dec-2026 at 22:04:26 using RigidDyn (v1.00.00, 04-Dec-2026)
+Predictions were generated on 07-Dec-2026 at 16:16:43 using RigidDyn (v1.00.00, 04-Dec-2026)
 
 
-RigidDyn input file: .\rd_unbalanced_shaft.dat
+RigidDyn input file: C:/Users/lwang3/Desktop/OpenFASTDev/openfast/build/reg_tests/modules/rigiddyn\rd_unbalanced_shaft\rd_primary.dat
 
-Time	J1Ang	J1AngVel	B2CGTDYi	B2CGTDZi
+Time	RDJ1Ang	RDJ1AngVel	RDB2CGTDYi	RDB2CGTDZi
 (s)	(deg)	(deg/s)	(m)	(m)
  0.000000000000000E+000	 0.000000000000000E+000	 0.000000000000000E+000	 0.000000000000000E+000	 0.000000000000000E+000
  2.000000000000000E-003	 4.800000000056993E-003	 4.800000000000000E+000	-2.090745519395994E-008	-1.912386062019632E-005

@@ -62,8 +62,8 @@ ID  BodyID  X     Y     Z
 ------- OUTPUT ----------------------------------------------------------------
 True           SumPrint    - Print summary data to <RootName>.RD.sum (flag)
               OutList     - List of output channels (see Theory 7.3)
-"B1TDxi, B1TDyi, B1TDzi, B1Roll, B1Pitch, B1Yaw"
-"B1CGTAxi, B1CGTAyi, B1CGTAzi"
-"J1Disp, J1Vel, J1SpLd, J1Fx, J1Fy, J1Fz, J1Mx, J1My, J1Mz"
-"KinEnergy, PotEnergy, CnstrPos, CnstrVel"
+"RDB1TDxi, RDB1TDyi, RDB1TDzi, RDB1Roll, RDB1Pitch, RDB1Yaw"
+"RDB1CGTAxi, RDB1CGTAyi, RDB1CGTAzi"
+"RDJ1Disp, RDJ1Vel, RDJ1SpLd, RDJ1Fx, RDJ1Fy, RDJ1Fz, RDJ1Mx, RDJ1My, RDJ1Mz"
+"RDKinEnergy, RDPotEnergy, RDCnstrPos, RDCnstrVel"
 END of OutList

@@ -67,11 +67,11 @@ ID  BodyID  X     Y     Z
 ------- OUTPUT ----------------------------------------------------------------
 True           SumPrint    - Print summary data to <RootName>.RD.sum (flag)
               OutList     - List of output channels (see Theory 7.3)
-"B1TDxi, B1TDyi, B1TDzi, B1Roll, B1Pitch, B1Yaw, B1RVxi, B1RVyi, B1RVzi, B1RAxi, B1RAyi, B1RAzi"
-"B1CGTDxi, B1CGTDyi, B1CGTDzi, B1CGTAxi, B1CGTAyi, B1CGTAzi"
-"B1LockFxi, B1LockFyi, B1LockFzi, B1LockMxi, B1LockMyi, B1LockMzi"
-"B2TDxi, B2TDyi, B2TDzi, B2Roll, B2Pitch, B2Yaw, B2RVxi, B2RVyi, B2RVzi, B2RAxi, B2RAyi, B2RAzi"
-"B2CGTDxi, B2CGTDyi, B2CGTDzi, B2CGTAxi, B2CGTAyi, B2CGTAzi"
-"B2LockFxi, B2LockFyi, B2LockFzi, B2LockMxi, B2LockMyi, B2LockMzi"
-"KinEnergy, PotEnergy, CnstrPos, CnstrVel"
+"RDB1TDxi, RDB1TDyi, RDB1TDzi, RDB1Roll, RDB1Pitch, RDB1Yaw, RDB1RVxi, RDB1RVyi, RDB1RVzi, RDB1RAxi, RDB1RAyi, RDB1RAzi"
+"RDB1CGTDxi, RDB1CGTDyi, RDB1CGTDzi, RDB1CGTAxi, RDB1CGTAyi, RDB1CGTAzi"
+"RDB1LockFxi, RDB1LockFyi, RDB1LockFzi, RDB1LockMxi, RDB1LockMyi, RDB1LockMzi"
+"RDB2TDxi, RDB2TDyi, RDB2TDzi, RDB2Roll, RDB2Pitch, RDB2Yaw, RDB2RVxi, RDB2RVyi, RDB2RVzi, RDB2RAxi, RDB2RAyi, RDB2RAzi"
+"RDB2CGTDxi, RDB2CGTDyi, RDB2CGTDzi, RDB2CGTAxi, RDB2CGTAyi, RDB2CGTAzi"
+"RDB2LockFxi, RDB2LockFyi, RDB2LockFzi, RDB2LockMxi, RDB2LockMyi, RDB2LockMzi"
+"RDKinEnergy, RDPotEnergy, RDCnstrPos, RDCnstrVel"
 END of OutList

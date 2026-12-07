@@ -76,12 +76,12 @@ ID  BodyID  X     Y     Z
 ------- OUTPUT ----------------------------------------------------------------
 True           SumPrint    - Print summary data (flag)
                OutList     - List of output channels
-"B1CGTDxi, B1CGTDyi, B1CGTDzi, B1Q0, B1Q1, B1Q2"
-"B1Q3, B1CGTVxi, B1CGTVyi, B1CGTVzi, B1RVxi, B1RVyi"
-"B1RVzi, B2CGTDxi, B2CGTDyi, B2CGTDzi, B2Q0, B2Q1"
-"B2Q2, B2Q3, B2CGTVxi, B2CGTVyi, B2CGTVzi, B2RVxi"
-"B2RVyi, B2RVzi, B3CGTDxi, B3CGTDyi, B3CGTDzi, B3Q0"
-"B3Q1, B3Q2, B3Q3, B3CGTVxi, B3CGTVyi, B3CGTVzi"
-"B3RVxi, B3RVyi, B3RVzi, J1Ang, J2Ang, J3Ang"
-"J4Ang, KinEnergy, PotEnergy, CnstrPos, CnstrVel"
+"RDB1CGTDxi, RDB1CGTDyi, RDB1CGTDzi, RDB1Q0, RDB1Q1, RDB1Q2"
+"RDB1Q3, RDB1CGTVxi, RDB1CGTVyi, RDB1CGTVzi, RDB1RVxi, RDB1RVyi"
+"RDB1RVzi, RDB2CGTDxi, RDB2CGTDyi, RDB2CGTDzi, RDB2Q0, RDB2Q1"
+"RDB2Q2, RDB2Q3, RDB2CGTVxi, RDB2CGTVyi, RDB2CGTVzi, RDB2RVxi"
+"RDB2RVyi, RDB2RVzi, RDB3CGTDxi, RDB3CGTDyi, RDB3CGTDzi, RDB3Q0"
+"RDB3Q1, RDB3Q2, RDB3Q3, RDB3CGTVxi, RDB3CGTVyi, RDB3CGTVzi"
+"RDB3RVxi, RDB3RVyi, RDB3RVzi, RDJ1Ang, RDJ2Ang, RDJ3Ang"
+"RDJ4Ang, RDKinEnergy, RDPotEnergy, RDCnstrPos, RDCnstrVel"
 END of OutList
