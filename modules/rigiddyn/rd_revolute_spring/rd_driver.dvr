@@ -6,7 +6,7 @@ T5b driver
 0         Gravity      - (m/s^2)
 ------- SIMULATION -------
 10         TMax         - (s)
-0.002         DT           - (s)
+0.002         DT           - Time step (s); the RigidDyn input file DT must be "default" or equal to it
 25         OutDec       - (-)
 ------- LOADS (constant, at body RefPos, global axes) -------
 0          NLoads

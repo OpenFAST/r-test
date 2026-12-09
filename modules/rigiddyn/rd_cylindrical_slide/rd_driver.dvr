@@ -6,7 +6,7 @@ rd_cylindrical_slide: body on an inclined CYLINDRICAL joint to ground, CoG off t
 9.80665        Gravity      - Gravitational acceleration (m/s^2)
 ------- SIMULATION -------
 4.0         TMax         - Simulation length (s)
-0.002      DT           - Time step (s); "default" uses the RigidDyn input file DT
+0.002      DT           - Time step (s); the RigidDyn input file DT must be "default" or equal to it
 10         OutDec       - Write every OutDec-th step (-)
 ------- LOADS (constant, at body RefPos, global axes) -------
 0          NLoads
