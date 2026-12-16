@@ -1,5 +1,5 @@
 
-Linearized model: Predictions were generated on 17-Feb-2026 at 22:20:46 using OpenFAST, compiled on Feb 17 2026 at 18:46:17 as a 64-bit application using double precision at commit HEAD-HASH-NOTFOUND
+Linearized model: Predictions were generated on 16-Dec-2026 at 19:57:25 using OpenFAST, compiled on Dec 16 2026 at 19:42:32 as a 64-bit application using double precision at commit 9840ae51
  linked with  NWTC Subroutine Library; ElastoDyn; BeamDyn
 
 Description from the FAST input file: Modal damping for beam rotated and rotating through partial cycle
@@ -20,9 +20,9 @@ Order of inputs:
      Column   Operating Point                                                   Rotating Frame? Derivative Order Description
    ---------- ---------------                                                   --------------- ---------------- -----------
           1    0.000000000000E+000                                                     F               0         Blade root 1 X force, node 1, N
-          2   -1.878752419141E+009                                                     F               0         Blade root 1 Y force, node 1, N
-          3    4.970373067126E+005                                                     F               0         Blade root 1 Z force, node 1, N
-          4   -1.658258475440E+006                                                     F               0         Blade root 1 X moment, node 1, Nm
+          2   -1.878752410563E+009                                                     F               0         Blade root 1 Y force, node 1, N
+          3    4.972224919387E+005                                                     F               0         Blade root 1 Z force, node 1, N
+          4   -1.658123619788E+006                                                     F               0         Blade root 1 X moment, node 1, Nm
           5    0.000000000000E+000                                                     F               0         Blade root 1 Y moment, node 1, Nm
           6    0.000000000000E+000                                                     F               0         Blade root 1 Z moment, node 1, Nm
           7    0.000000000000E+000                                                     F               0         Platform X force, node 1, N
