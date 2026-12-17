@@ -1,5 +1,5 @@
 
-Linearized model: Predictions were generated on 16-Dec-2026 at 19:57:25 using OpenFAST, compiled on Dec 16 2026 at 19:42:32 as a 64-bit application using double precision at commit 9840ae51
+Linearized model: Predictions were generated on 16-Dec-2026 at 23:56:37 using OpenFAST, compiled on Dec 16 2026 at 23:43:19 as a 64-bit application using double precision at commit 870df904
  linked with  NWTC Subroutine Library; ElastoDyn; BeamDyn
 
 Description from the FAST input file: Modal damping for beam rotated and rotating through partial cycle
