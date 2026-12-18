@@ -9,3 +9,4 @@ seastate_WaveMod7_WaveStMod3
 seastate_WvCrntMod1
 seastate_WvCrntMod2
 seastate_CurrMod3
+seastate_OutSwtch1
