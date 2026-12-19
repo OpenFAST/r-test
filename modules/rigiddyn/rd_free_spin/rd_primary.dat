@@ -1,0 +1,66 @@
+------- RIGIDDYN v1.00.* INPUT FILE -------------------------------------------
+T6: Free symmetric-inertia body, pure spin 20 rad/s about (1,1,1): many passes through 180 deg
+------- SIMULATION CONTROL ---------------------------------------------------
+False          Echo        - Echo input data to <RootName>.ech (flag)
+"default"      DT          - Integration time step for loose coupling / driver (s)
+------- BODIES ---------------------------------------------------------------
+1              NBody       - Number of rigid bodies (-)
+BodyID  Name     RefX   RefY   RefZ   Mass     CoGX   CoGY   CoGZ   InertiaRef
+ (-)    (-)      (m)    (m)    (m)    (kg)     (m)    (m)    (m)    (switch)
+1 "Body1" 0 0 0 1 0 0 0 0
+------- INERTIA (about CoG or RefPos per InertiaRef) ---
+BodyID  Ixx      Iyy      Izz      Ixy   Ixz   Iyz
+ (-)    (kg-m2)  (kg-m2)  (kg-m2)  (kg-m2) (kg-m2) (kg-m2)
+1 2 2 2 0 0 0
+------- INITIAL CONDITIONS (RefPos motion, global axes) ---
+BodyID  dX   dY   dZ   Roll  Pitch Yaw   VX    VY    VZ    WX     WY     WZ
+ (-)    (m)  (m)  (m)  (deg) (deg) (deg) (m/s) (m/s) (m/s) (deg/s)(deg/s)(deg/s)
+1 0 0 0 0 0 0 0 0 0 661.594674506151 661.594674506151 661.594674506151
+------- BODY DOFS (False locks the DOF at its initial value; Theory 5.2b) ---------
+BodyID  SurgeDOF SwayDOF HeaveDOF RollDOF PitchDOF YawDOF
+ (-)    (flag)   (flag)  (flag)   (flag)  (flag)   (flag)
+  1     True     True    True     True    True     True
+------- BODY DAMPING (body axes, about CoG) ----------------------------------
+BodyID  C_tx    C_ty    C_tz    C_rx      C_ry      C_rz
+ (-)    (N-s/m) (N-s/m) (N-s/m) (N-m-s/rad)(N-m-s/rad)(N-m-s/rad)
+1 0 0 0 0 0 0
+------- LINEAR BUSHINGS (axes follow Body1) ----
+0              NBushing
+ID  Body1 X1  Y1  Z1   Body2 X2  Y2  Z2   Kx    Ky    Kz    Cx      Cy      Cz
+(-) (-)   (m) (m) (m)  (-)   (m) (m) (m)  (N/m) (N/m) (N/m) (N-s/m) (N-s/m) (N-s/m)
+------- AXIAL SPRINGS ---
+0              NAxial
+ID  Body1 X1  Y1  Z1   Body2 X2  Y2  Z2   K     C       L0   TensOnly
+(-) (-)   (m) (m) (m)  (-)   (m) (m) (m)  (N/m) (N-s/m) (m)  (flag)
+------- JOINTS ---
+0              NJoint
+ID  Type        Body1 Body2  PX    PY   PZ    Ax1X Ax1Y Ax1Z  Ax2X Ax2Y Ax2Z
+(-) (-)         (-)   (-)    (m)   (m)  (m)   (-)  (-)  (-)   (-)  (-)  (-)
+------- JOINT SPRING-DAMPERS ---
+0              NJntSpr
+JointID  K   C   X0
+(-)      (N-m/rad)  (N-m-s/rad)  (deg)
+------- JOINT DRIVES (REVOLUTE or PRISMATIC; prescribed speed, Mode CONSTANT or TABLE) ---
+0              NJntDrv     - Number of driven joints (-)
+JointID  Mode     Value
+(-)      (-)      (deg/s | m/s | "speed file")
+------- MODULE COUPLING (body RefPos points) ---------------------------------
+0              HDPRPBody   - Body whose RefPos drives the HydroDyn PRP (-)
+BodyID  HD     MD     ED
+(-)     (flag) (flag) (-)
+1 False False 0
+------- COUPLING MARKERS -------------------
+0              NMarker
+MarkerID BodyID  X  Y  Z  HD  MD  ED
+(-)      (-)     (m) (m) (m) (flag) (flag) (-)
+------- SENSORS ---------------------------------------------------------------
+0              NSensor
+ID  BodyID  X     Y     Z
+(-) (-)     (m)   (m)   (m)
+------- OUTPUT ----------------------------------------------------------------
+True           SumPrint    - Print summary data (flag)
+               OutList     - List of output channels
+"RDB1CGTDxi, RDB1CGTDyi, RDB1CGTDzi, RDB1Q0, RDB1Q1, RDB1Q2"
+"RDB1Q3, RDB1CGTVxi, RDB1CGTVyi, RDB1CGTVzi, RDB1RVxi, RDB1RVyi"
+"RDB1RVzi, RDKinEnergy, RDPotEnergy, RDCnstrPos, RDCnstrVel"
+END of OutList

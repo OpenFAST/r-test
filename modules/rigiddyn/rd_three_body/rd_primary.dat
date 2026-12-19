@@ -1,0 +1,89 @@
+------- RIGIDDYN v1.00.* INPUT FILE -------------------------------------------
+rd_three_body: three bodies, revolute with spring-damper, universal, bushings, axial spring, HD coupling (Jacobian check case)
+------- SIMULATION CONTROL ---------------------------------------------------
+False          Echo        - Echo input data to <RootName>.ech (flag)
+"default"      DT          - Integration time step for loose coupling / driver (s)
+------- BODIES ---------------------------------------------------------------
+3              NBody       - Number of rigid bodies (-)
+BodyID  Name     RefX   RefY   RefZ   Mass     CoGX   CoGY   CoGZ   InertiaRef
+ (-)    (-)      (m)    (m)    (m)    (kg)     (m)    (m)    (m)    (switch: 0=CoG, 1=Ref)
+  1     "Hull"    0.0   0.0    0.0    1000.0    0.0   0.0   -1.0    0
+  2     "Flap"    5.0   0.0    0.0    200.0     6.0   0.0   -0.5    0
+  3     "Arm"    -4.0   0.0    0.0    150.0    -4.5   0.2   -0.3    1
+------- INERTIA (about CoG or RefPos per InertiaRef; body axes = global at reference) ---
+BodyID  Ixx      Iyy      Izz      Ixy   Ixz   Iyz
+ (-)    (kg-m2)  (kg-m2)  (kg-m2)  (kg-m2) (kg-m2) (kg-m2)
+  1     2000.0   3000.0   4000.0   100.0  -50.0  30.0
+  2     100.0    150.0    120.0    0.0    0.0    0.0
+  3     59.5     101.0    103.5    20.0  -22.5   9.0
+------- INITIAL CONDITIONS (RefPos motion, global axes; projected onto joint constraints) ---
+BodyID  dX   dY   dZ   Roll  Pitch Yaw   VX    VY    VZ    WX     WY     WZ
+ (-)    (m)  (m)  (m)  (deg) (deg) (deg) (m/s) (m/s) (m/s) (deg/s)(deg/s)(deg/s)
+  1     0.1  0.0  0.0  3.0   0.0   0.0   0.2   0.0   0.0   0.0    0.0    2.0
+  2     0.1  0.0  0.0  3.0   5.0   0.0   0.2   0.0   0.0   0.0    0.0    2.0
+  3     0.1  0.0  0.0  3.0   0.0   0.0   0.2   0.0   0.0   0.0    0.0    2.0
+------- BODY DOFS (False locks the DOF at its initial value; Theory 5.2b) ---------
+BodyID  SurgeDOF SwayDOF HeaveDOF RollDOF PitchDOF YawDOF
+ (-)    (flag)   (flag)  (flag)   (flag)  (flag)   (flag)
+  1     True     True    True     True    True     True
+  2     True     True    True     True    True     True
+  3     True     True    True     True    True     True
+------- BODY DAMPING (body axes, about CoG) ----------------------------------
+BodyID  C_tx    C_ty    C_tz    C_rx      C_ry      C_rz
+ (-)    (N-s/m) (N-s/m) (N-s/m) (N-m-s/rad)(N-m-s/rad)(N-m-s/rad)
+  1     100.0   100.0   100.0   500.0     500.0     500.0
+  2     0.0     0.0     0.0     0.0       0.0       0.0
+  3     0.0     0.0     0.0     0.0       0.0       0.0
+------- LINEAR BUSHINGS (axes follow Body1; Body1=0 -> ground, global axes) ----
+2              NBushing
+ID  Body1 X1  Y1  Z1   Body2 X2  Y2  Z2   Kx    Ky    Kz    Cx      Cy      Cz
+(-) (-)   (m) (m) (m)  (-)   (m) (m) (m)  (N/m) (N/m) (N/m) (N-s/m) (N-s/m) (N-s/m)
+ 1  0     0.0 0.0 -2.0  1    0.0 0.0 -2.0  1.0E4 1.0E4 5.0E4 1.0E3   1.0E3   1.0E3
+ 2  2     6.0 0.0 -1.0  3   -4.5 0.0 -1.0  100.0 200.0 300.0 10.0    10.0    10.0
+------- AXIAL SPRINGS (either body may be 0 = ground; L0<0 -> reference length) ---
+1              NAxial
+ID  Body1 X1  Y1  Z1   Body2 X2  Y2  Z2   K     C       L0   TensOnly
+(-) (-)   (m) (m) (m)  (-)   (m) (m) (m)  (N/m) (N-s/m) (m)  (flag)
+ 1  0    10.0 5.0 3.0   2    6.0 0.0 0.0   2.0E3 50.0   -1.0  False
+------- JOINTS (either body may be 0 = ground) --------------------------------
+2              NJoint
+ID  Type        Body1 Body2  PX    PY   PZ    Ax1X Ax1Y Ax1Z  Ax2X Ax2Y Ax2Z
+(-) (-)         (-)   (-)    (m)   (m)  (m)   (-)  (-)  (-)   (-)  (-)  (-)
+ 1  REVOLUTE    1     2      5.0   0.0  0.0   0.0  1.0  0.0   0.0  0.0  0.0
+ 2  UNIVERSAL   3     1     -4.0   0.0  0.0   0.0  0.0  1.0   0.0  1.0  0.0
+------- JOINT SPRING-DAMPERS (REVOLUTE; PRISMATIC in Phase 2) ---
+1              NJntSpr
+JointID  K                  C                      X0
+(-)      (N-m/rad | N/m)    (N-m-s/rad | N-s/m)    (deg | m)
+ 1       5.0E3              200.0                  5.0
+------- JOINT DRIVES (REVOLUTE or PRISMATIC; prescribed speed, Mode CONSTANT or TABLE) ---
+0              NJntDrv     - Number of driven joints (-)
+JointID  Mode     Value
+(-)      (-)      (deg/s | m/s | "speed file")
+------- MODULE COUPLING (body RefPos points) ---------------------------------
+1              HDPRPBody   - Body whose RefPos drives the HydroDyn platform reference point (PRP) (-)
+BodyID  HD     MD     ED
+(-)     (flag) (flag) (-)
+ 1      True   False  0
+ 2      True   False  0
+ 3      True   False  0
+------- COUPLING MARKERS (extra body-fixed coupling points) -------------------
+1              NMarker     - Number of extra coupling markers (-)
+MarkerID BodyID  X       Y      Z      HD     MD     ED
+(-)      (-)     (m)     (m)    (m)    (flag) (flag) (-)
+ 1       2       7.0     0.0    -0.5   True   False  0
+------- SENSORS ---------------------------------------------------------------
+1              NSensor
+ID  BodyID  X     Y     Z
+(-) (-)     (m)   (m)   (m)
+ 1  2       7.0   0.5   0.0
+------- OUTPUT ----------------------------------------------------------------
+True           SumPrint    - Print summary data to <RootName>.RD.sum (flag)
+              OutList     - List of output channels (see Theory 7.3)
+"RDB1TDxi, RDB1TDyi, RDB1TDzi, RDB1Roll, RDB1Pitch, RDB1Yaw, RDB1TAxi, RDB1RAyi"
+"RDB2Pitch, RDB2RVyb, RDB2CGTDzi"
+"RDS1TDxi, RDS1TAzi, RDS1Fspzb, RDS1RVyb"
+"RDJ1Fx, RDJ1Fy, RDJ1Fz, RDJ1Mx, RDJ1My, RDJ1Mz, RDJ1Ang, RDJ1AngVel, RDJ1SpLd"
+"RDJ2Fx, RDJ2Fz, RDJ2Mz"
+"RDKinEnergy, RDPotEnergy, RDCnstrPos, RDCnstrVel"
+END of OutList

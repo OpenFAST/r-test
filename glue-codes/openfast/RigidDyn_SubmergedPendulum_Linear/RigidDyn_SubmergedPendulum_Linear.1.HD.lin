@@ -1,0 +1,46 @@
+
+Linearized model: Predictions were generated on 07-Dec-2026 at 10:36:19 using OpenFAST, compiled on Dec  4 2026 at 19:09:31 as a 64-bit application using double precision at commit v5.0.0-837-g21019e00
+ linked with  NWTC Subroutine Library; RigidDyn (v1.00.00, 04-Dec-2026); SeaState; HydroDyn
+
+Description from the FAST input file: Linearization of a submerged double pendulum (RigidDyn + SeaState + HydroDyn), hanging at rest in still water
+
+Simulation information:
+   Simulation time:                   1.000000000000000E+000 s
+   Rotor Speed:                       0.000000000000000E+000 rad/s
+   Azimuth:                           0.000000000000000E+000 rad
+   Wind Speed:                        0.000000000000000E+000 m/s
+   Number of continuous states:         0
+   Number of discrete states:           0
+   Number of constraint states:         0
+   Number of inputs:                    4
+   Number of outputs:                   6
+   Jacobians included in this file?    No
+
+Order of inputs:
+     Column   Operating Point                                                               Rotating Frame? Derivative Order Description
+   ---------- ---------------                                                               --------------- ---------------- -----------
+          1     0.000000000000000E+000                                                             F               0         Extended input: wave elevation at platform ref point, m
+          2     0.000000000000000E+000                                                             F               0         Extended input: horizontal current speed (steady/uniform wind), m/s
+          3     0.000000000000000E+000                                                             F               0         Extended input: vertical power-law shear exponent, -
+          4     0.000000000000000E+000                                                             F               0         Extended input: propagation direction, rad
+
+Order of outputs:
+        Row   Operating Point                                                               Rotating Frame? Derivative Order Description
+   ---------- ---------------                                                               --------------- ---------------- -----------
+          1    -3.545576536874730E-031                                                             F               0         HydroFxi, (N)
+          2     0.000000000000000E+000                                                             F               0         HydroFyi, (N)
+          3     1.256832741032134E+003                                                             F               0         HydroFzi, (N)
+          4     0.000000000000000E+000                                                             F               0         HydroMxi, (N-m)
+          5     1.877650587050280E-030                                                             F               0         HydroMyi, (N-m)
+          6     0.000000000000000E+000                                                             F               0         HydroMzi, (N-m)
+
+
+Linearized state matrices:
+
+D: 6 x 4
+     0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000
+     0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000
+     0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000
+     0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000
+     0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000
+     0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000   0.000000000000000E+000
