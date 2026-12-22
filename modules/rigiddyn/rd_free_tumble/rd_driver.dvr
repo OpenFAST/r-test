@@ -1,0 +1,16 @@
+------- RIGIDDYN DRIVER INPUT FILE -------
+T1 driver
+------- INPUT CONFIGURATION -------
+"rd_primary.dat"   RDInputFile  - RigidDyn primary input file
+"rd_driver"        OutRootName  - Root name of the output files
+0         Gravity      - (m/s^2)
+------- SIMULATION -------
+20         TMax         - (s)
+0.002         DT           - Time step (s); the RigidDyn input file DT must be "default" or equal to it
+25         OutDec       - (-)
+------- LOADS (constant, at body RefPos, global axes) -------
+0          NLoads
+BodyID  Fx  Fy  Fz  Mx  My  Mz
+(-)     (N) (N) (N) (N-m) (N-m) (N-m)
+------- CHECKS -------
+False      JacCheck

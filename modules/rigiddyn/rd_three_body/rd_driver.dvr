@@ -1,0 +1,18 @@
+------- RIGIDDYN DRIVER INPUT FILE -------
+rd_three_body driver: Jacobian check and feature exercise
+------- INPUT CONFIGURATION -------
+"rd_primary.dat" RDInputFile  - RigidDyn primary input file (relative to this file)
+"rd_driver" OutRootName  - Root name of the output files (relative to this file)
+9.80665    Gravity      - Gravitational acceleration (m/s^2)
+------- SIMULATION -------
+5.0        TMax         - Simulation length (s)
+0.002      DT           - Time step (s); the RigidDyn input file DT must be "default" or equal to it
+10         OutDec       - Write every OutDec-th step (-)
+------- LOADS (constant, at body RefPos, global axes) -------
+2          NLoads
+BodyID  Fx  Fy  Fz  Mx  My  Mz
+(-)     (N) (N) (N) (N-m) (N-m) (N-m)
+ 1      0.0  0.0  9806.65  0.0  0.0  0.0
+ 2      50.0 0.0  1961.33  0.0  10.0 0.0
+------- CHECKS -------
+True       JacCheck     - Compare analytical and finite-difference input Jacobians at t = 0, write <root>.jac (flag)
