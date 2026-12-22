@@ -4,7 +4,7 @@ Coupled linearization of RigidDyn with SeaState and HydroDyn (Morison members), 
 
 **Setup.** A double pendulum of two rods (2 m, 150 kg, 0.2 m diameter each) on revolute joints about the global y axis.
 It hangs at rest from a pivot 10 m below the free surface in still water (WaveMod = 0). Each rod couples to HydroDyn
-through markers at the ends of its Morison member. The two members are split by a 0.02 m gap at the hinge, so every
+through port points at the ends of its Morison member. The two members are split by a 0.02 m gap at the hinge, so every
 Morison node maps to one rod. Drag and axial coefficients are off, so the linear model has buoyancy (destabilizing for
 a hanging rod) and transverse added mass (Ca = 1) only.
 
