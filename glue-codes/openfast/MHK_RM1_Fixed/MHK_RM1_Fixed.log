@@ -1,25 +1,25 @@
 
- **************************************************************************************************
+ ***********************************************************************************************************************************************************************************
  OpenFAST
 
- Copyright (C) 2025 National Renewable Energy Laboratory
- Copyright (C) 2025 Envision Energy USA LTD
+ Copyright (C) 2013-2025 National Renewable Energy Laboratory
+ Copyright (C) 2025-2026 National Laboratory of the Rockies
+ Copyright (C) 2026 Envision Energy USA LTD
 
- This program is licensed under Apache License Version 2.0 and comes with ABSOLUTELY NO WARRANTY.
- See the "LICENSE" file distributed with this software for details.
- **************************************************************************************************
+ This program is licensed under Apache License Version 2.0 and comes with ABSOLUTELY NO WARRANTY. See the "LICENSE" file distributed with this software for details.
+ ***********************************************************************************************************************************************************************************
 
- OpenFAST-v3.5.5-2458-gf4be568a
+ OpenFAST-v5.0.0-942-gcb9c17fe
  Compile Info:
-  - Compiler: GCC version 14.2.0
+  - Compiler: GCC version 15.2.0
   - Architecture: 64 bit
   - Precision: double
   - OpenMP: No
-  - Date: Apr 24 2025
-  - Time: 09:33:39
+  - Date: Dec 23 2026
+  - Time: 11:24:13
  Execution Info:
-  - Date: 04/25/2025
-  - Time: 20:12:35-0600
+  - Date: 12/23/2026
+  - Time: 12:19:59-0700
 
  OpenFAST input file heading:
      Fixed MHK turbine, based on the RM1 tidal current turbine
@@ -31,26 +31,13 @@
   Running AeroDyn.
     AeroDyn: projMod: 1
     Projection: legacy (NoSweepPitchTwist), BEM: legacy (2D)
- Mapping: ED%y%BladeLn2Mesh(1) -> AD%u%rotors(1)%BladeMotion(1)                                                                           
- Mapping: ED%y%BladeLn2Mesh(2) -> AD%u%rotors(1)%BladeMotion(2)                                                                           
- Mapping: ED%y%BladeRootMotion(1) -> AD%u%rotors(1)%BladeRootMotion(1)                                                                    
- Mapping: ED%y%BladeRootMotion(2) -> AD%u%rotors(1)%BladeRootMotion(2)                                                                    
- Mapping: ED%y%TowerLn2Mesh -> AD%u%rotors(1)%TowerMotion                                                                                 
- Mapping: ED%y%HubPtMotion -> AD%u%rotors(1)%HubMotion                                                                                    
- Mapping: ED%y%NacelleMotion -> AD%u%rotors(1)%NacelleMotion                                                                              
- Mapping: AD%y%rotors(1)%BladeLoad(1) -> ED%u%BladePtLoads(1) [AD%u%rotors(1)%BladeMotion(1) @ ED%y%BladeLn2Mesh(1)]*                     
- Mapping: AD%y%rotors(1)%BladeLoad(2) -> ED%u%BladePtLoads(2) [AD%u%rotors(1)%BladeMotion(2) @ ED%y%BladeLn2Mesh(2)]*                     
- Mapping: AD%y%rotors(1)%HubLoad -> ED%u%HubPtLoad [AD%u%rotors(1)%HubMotion @ ED%y%HubPtMotion]                                          
- Mapping: AD%y%rotors(1)%NacelleLoad -> ED%u%NacelleLoads [AD%u%rotors(1)%NacelleMotion @ ED%y%NacelleMotion]                             
- Mapping: AD%y%rotors(1)%TowerLoad -> ED%u%TowerPtLoads [AD%u%rotors(1)%TowerMotion @ ED%y%TowerLn2Mesh]*                                 
- Mapping: ED -> IfW                                                                                                                       
   Time: 0 of 30 seconds.
-                                                                                                   Time: 5 of 30 seconds.  Estimated final completion at 20:13:44.                                                                                                                                     Time: 10 of 30 seconds.  Estimated final completion at 20:13:29.                                                                                                                                    Time: 15 of 30 seconds.  Estimated final completion at 20:13:32.                                                                                                                                    Time: 20 of 30 seconds.  Estimated final completion at 20:13:30.                                                                                                                                    Time: 25 of 30 seconds.  Estimated final completion at 20:13:36.                                                                                                                                    Time: 30 of 30 seconds.  Estimated final completion at 20:13:33.                                                                                                                                   
-  Total Real Time:       0.9482 minutes
-  Total CPU Time:        2.797 minutes
-  Simulation CPU Time:   2.733 minutes
+                                                                                                                                                                                    Time: 5 of 30 seconds.  Estimated final completion at 12:21:46 (in 0.001 days).                                                                                                                                                                                                                                                                                       Time: 10 of 30 seconds.  Estimated final completion at 12:21:22 (in 0.001 days).                                                                                                                                                                                                                                                                                      Time: 15 of 30 seconds.  Estimated final completion at 12:21:27 (in 0.000 days).                                                                                                                                                                                                                                                                                      Time: 20 of 30 seconds.  Estimated final completion at 12:21:23 (in 0.000 days).                                                                                                                                                                                                                                                                                      Time: 25 of 30 seconds.  Estimated final completion at 12:21:24 (in 0.000 days).                                                                                                                                                                                                                                                                                      Time: 30 of 30 seconds.  Estimated final completion at 12:21:24 (in 0.000 days).                                                                                                                                                                                                                                                                                     
+  Total Real Time:       1.4078 minutes
+  Total CPU Time:        2.8693 minutes
+  Simulation CPU Time:   2.8007 minutes
   Simulated Time:        0.5 minutes
-  Time Ratio (Sim/CPU):  0.18295
+  Time Ratio (Sim/CPU):  0.17853
 
   OpenFAST terminated normally.
 

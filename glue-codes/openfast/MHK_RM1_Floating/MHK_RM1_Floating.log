@@ -2,23 +2,24 @@
  ***********************************************************************************************************************************************************************************
  OpenFAST
 
- Copyright (C) 2026 National Renewable Energy Laboratory
+ Copyright (C) 2013-2025 National Renewable Energy Laboratory
+ Copyright (C) 2025-2026 National Laboratory of the Rockies
  Copyright (C) 2026 Envision Energy USA LTD
 
  This program is licensed under Apache License Version 2.0 and comes with ABSOLUTELY NO WARRANTY. See the "LICENSE" file distributed with this software for details.
  ***********************************************************************************************************************************************************************************
 
- OpenFAST-0d02852f
+ OpenFAST-v5.0.0-942-gcb9c17fe
  Compile Info:
-  - Compiler: GCC version 14.2.0
+  - Compiler: GCC version 15.2.0
   - Architecture: 64 bit
   - Precision: double
-  - OpenMP: Yes, number of threads: 1/1
-  - Date: Aug 13 2026
-  - Time: 13:13:20
+  - OpenMP: No
+  - Date: Dec 23 2026
+  - Time: 11:24:13
  Execution Info:
-  - Date: 08/13/2026
-  - Time: 14:11:40+0000
+  - Date: 12/23/2026
+  - Time: 12:21:41-0700
 
  OpenFAST input file heading:
      Floating MHK turbine, based on the RM1 tidal current rotor
@@ -37,7 +38,7 @@
     Projection: legacy (NoSweepPitchTwist), BEM: legacy (2D)
   Running HydroDyn.
   WARNING:  The requested output channel is invalid: Wave1Elev
-  Reading in WAMIT output with root name "/home/runner/work/openfast/openfast/build/reg_tests/glue-codes/openfast/MHK_RM1_Floating/MHK_RM1_Floating".
+  Reading in WAMIT output with root name "MHK_RM1_Floating/MHK_RM1_Floating".
   Computing radiation impulse response functions and wave diffraction forces.
   Running MoorDyn (v2.3.8, 2025-02-27).
     This is MoorDyn v2, with significant input file changes from v1.
@@ -45,13 +46,14 @@
  ***********************************************************************************************************************************************************************************
  MoorDyn
 
- Copyright (C) 2026 National Renewable Energy Laboratory
+ Copyright (C) 2013-2025 National Renewable Energy Laboratory
+ Copyright (C) 2025-2026 National Laboratory of the Rockies
  Copyright (C) 2026 Envision Energy USA LTD
 
  This program is licensed under Apache License Version 2.0 and comes with ABSOLUTELY NO WARRANTY. See the "LICENSE" file distributed with this software for details.
  ***********************************************************************************************************************************************************************************
 
-   Parsing MoorDyn input file: /home/runner/work/openfast/openfast/build/reg_tests/glue-codes/openfast/MHK_RM1_Floating/MHK_RM1_Floating_MoorDyn.dat
+   Parsing MoorDyn input file: MHK_RM1_Floating/MHK_RM1_Floating_MoorDyn.dat
    Created mooring system:  4 lines, 11 points, 0 rods, 0 bodies.
      Catenary solve of Line 1 unsuccessful. Initializing as linear.
      Catenary solve of Line 2 unsuccessful. Initializing as linear.
@@ -70,12 +72,12 @@
     Fairlead forces: 47401, 17305, -39102
    MoorDyn initialization completed.
   Time: 0 of 6 seconds.
-                                                                                                                                                                                    Time: 5 of 6 seconds.  Estimated final completion at 14:13:50 (in 0.000 days).                                                                                                                                                                                                                                                                                       
-  Total Real Time:       2.1132 minutes
-  Total CPU Time:        2.104 minutes
-  Simulation CPU Time:   1.9607 minutes
+                                                                                                                                                                                    Time: 5 of 6 seconds.  Estimated final completion at 12:22:32 (in 0.000 days).                                                                                                                                                                                                                                                                                       
+  Total Real Time:       0.82687 minutes
+  Total CPU Time:        1.2434 minutes
+  Simulation CPU Time:   1.1538 minutes
   Simulated Time:        0.1 minutes
-  Time Ratio (Sim/CPU):  5.10018E-02
+  Time Ratio (Sim/CPU):  8.66728E-02
 
   OpenFAST terminated normally.
 
