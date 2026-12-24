@@ -9,7 +9,7 @@ False         Echo            - Echo input data to <RootName>.ech (flag)
           2   InterpOrder     - Interpolation order for input/output time history (-) {1=linear, 2=quadratic}
           0   NumCrctn        - Number of correction iterations (-) {0=explicit calculation, i.e., no corrections}
         0.0   RhoInf          - Numerical damping parameter for tight coupling generalized-alpha integrator (-) [0.0 to 1.0]
-       1e-3   ConvTol         - Convergence iteration error tolerance for tight coupling generalized alpha integrator (-)
+       1e-5   ConvTol         - Convergence iteration error tolerance for tight coupling generalized alpha integrator (-)
         100   MaxConvIter     - Maximum number of convergence iterations for tight coupling generalized alpha integrator (-)
     9999999   DT_UJac         - Time between calls to get Jacobians (s)
     1000000   UJacSclFact     - Scaling factor used in Jacobians (-)
