@@ -56,7 +56,7 @@ class AeroDynConfig:
     """Configuration settings for AeroDyn simulation."""
     # Simulation settings
     num_turbines: int = 1          # Number of turbines
-    is_hawt: int = 1               # 1: HAWT (axial-flow MHK), 0: VAWT or cross-flow
+    rotor_type: int = 1            # 1: axial-flow (MHK), 2: cross-flow, 3: other
     num_blades: int = 2            # Number of blades
     vtk_field_len: int = 3         # Length of the time field in filename
     time_steps_to_run: int = 20    # Number of time steps to run
@@ -300,7 +300,7 @@ class AeroDynDriver:
         for i_turb in range(1, self.config.num_turbines + 1):
             turb_ref_pos = [0, 0, 0]
             try:
-                self.adilib.adi_setuprotor(i_turb, self.config.is_hawt, turb_ref_pos)
+                self.adilib.adi_setuprotor(i_turb, self.config.rotor_type, turb_ref_pos)
             except Exception as e:
                 print(f"Failed to setup rotor for turbine {i_turb}: {e}")
                 sys.exit(1)
